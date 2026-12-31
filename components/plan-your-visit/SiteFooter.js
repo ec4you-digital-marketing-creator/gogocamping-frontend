@@ -77,12 +77,12 @@ export default function SiteFooter() {
             <a href="mailto:camp@gogojawadhu.in" className="block text-xs font-semibold text-[#173D2B] hover:underline">
               camp@gogojawadhu.in
             </a>
-            <a href="tel:+911234567890" className="mt-1 block text-xs text-[#222521]/80">
-              +91 (Jawadhu Basecamp)
+            <a href="tel:+918925842250" className="mt-1 block text-xs text-[#222521]/80">
+              +91 89258 42250 (Jawadhu Basecamp)
             </a>
             <div className="mt-4">
               <a
-                href="https://wa.me/911234567890"
+                href="https://wa.me/918925842250"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 rounded-full bg-[#173D2B] px-3 py-1.5 text-xs font-medium text-[#F8F4EA] transition-colors hover:bg-[#22533c]"

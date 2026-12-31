@@ -10,8 +10,8 @@ export const BUSINESS = {
   gstin: "",
   grievanceOfficer: "",
   email: "camp@gogojawadhu.in",
-  phone: "+91 12345 67890",
-  phoneLink: "+911234567890",
+  phone: "+91 89258 42250",
+  phoneLink: "+918925842250",
 };
 
 export const POLICIES = [
@@ -25,6 +25,7 @@ export const POLICIES = [
         "Booking details: the team leader’s name, phone, alternate phone, email and state; the name, age and phone of other campers; meal choices, events and check-in date.",
         "Identity proof: a photo of a government ID for each camper. For Aadhaar we also note the last four digits given for the team leader.",
         "Children under 4: date of birth and meal needs, given by the parent or guardian who books.",
+        "If you sign in with Google: the name and email address of your Google account.",
         "Payment record: the method, amount and status of your payment.",
         "Messages, newsletter sign-ups, and notes you choose to write for our blog.",
       ] },

@@ -96,9 +96,6 @@ const sendOtpBtn = document.getElementById("sendOtpBtn");
 const googleLoginBtn = document.getElementById("googleLoginBtn");
 const logoutBtn = document.getElementById("logoutBtn");
 const logoutBtnMobile = document.getElementById("logoutBtnMobile");
-const googleModal = document.getElementById("googleModal");
-const closeGoogleModalBtn = document.getElementById("closeGoogleModalBtn");
-const selectGoogleUserBtn = document.getElementById("selectGoogleUserBtn");
 const memberLoginBanner = document.getElementById("memberLoginBanner");
 const camper1NameInput = document.getElementById("camper1NameInput");
 const toast = document.getElementById("toastNotification");
@@ -2001,6 +1998,8 @@ if (payNowBtn) {
       const randomOrderId = saved ? "#" + saved.number : `#GOGO-2026-${Math.floor(10000 + Math.random() * 90000)}`;
       const idFile = document.getElementById("idUpload")?.files?.[0];
       if (saved && idFile) sendLeaderId(idFile, saved.leaderIdKey);
+      // The number of this booking completes an account that came in with Google
+      if (currentUser.isLoggedIn && !currentUser.phone && leadPhone) setUserSession(currentUser.name, leadPhone, currentUser.email);
 
       // Populate Success Modal Data
       const successOrderId = document.getElementById("successOrderId");
@@ -2289,7 +2288,7 @@ function saveMemberAccount(user, previousPhone, loginMethod) {
   } catch (e) {}
   const now = new Date().toISOString();
   const lookupPhone = previousPhone || user.phone;
-  let member = members.find(m => m.phone === lookupPhone || (user.email && m.email === user.email));
+  let member = members.find(m => (lookupPhone && m.phone === lookupPhone) || (user.email && m.email === user.email));
   if (!member) {
     member = { firstLogin: now, loginCount: 0, loginMethod: loginMethod || "Mobile" };
     members.unshift(member);
@@ -2311,15 +2310,15 @@ function setUserSession(name, phone, email, loginMethod) {
   const previousPhone = !loginMethod && currentUser.isLoggedIn ? currentUser.phone : null;
   currentUser.isLoggedIn = true;
   currentUser.name = name ? name.trim() : "Vijay Kumar";
-  currentUser.phone = phone ? phone.trim() : "9876543210";
+  currentUser.phone = phone ? phone.trim() : ""; // empty after a first login with Google
   currentUser.email = email && email.trim() !== ""
     ? email.trim()
     : (currentUser.name.toLowerCase().replace(/\s+/g, ".") + "@gmail.com");
   currentUser.initial = getInitial(currentUser.name);
   saveMemberAccount(currentUser, previousPhone, loginMethod);
-  // "Continue with Google" is still a sample account, so it is not sent
+  // A login with Google was already saved by the backend
   if (window.GOGO_RENTAL && loginMethod !== "Google") {
-    backendCall("customers/", { name: currentUser.name, phone: currentUser.phone, email: email || "", login: !!loginMethod }).catch(() => {});
+    backendCall("customers/", { name: currentUser.name, phone: currentUser.phone, email: email || "", google: currentUser.google, login: !!loginMethod }).catch(() => {});
   }
 
   updateNavbarUI();
@@ -2454,6 +2453,7 @@ function updateNavbarUI() {
 function openLoginModal() {
   if (loginModal) {
     loginModal.classList.remove("hidden");
+    loadGoogle();
     if (loginNameInput) {
       setTimeout(() => loginNameInput.focus(), 100);
     }
@@ -2583,40 +2583,55 @@ if (loginForm) {
   });
 }
 
-// Google Login Handler
+// ===== Continue with Google =====
+// Google's own window picks the account; the backend asks Google who it is (rental/google.py).
+// Google does not give a mobile number: it is saved with the first booking.
+const googleClientId = window.GOGO_RENTAL?.googleClientId;
+if (googleClientId) document.getElementById("googleLogin")?.classList.remove("hidden");
+let googleClient = null;
+
+function loadGoogle() {
+  if (!googleClientId || document.getElementById("googleScript")) return;
+  const script = document.createElement("script");
+  script.id = "googleScript";
+  script.src = "https://accounts.google.com/gsi/client";
+  script.onload = () => {
+    googleClient = google.accounts.oauth2.initTokenClient({
+      client_id: googleClientId,
+      scope: "openid email profile",
+      callback: (answer) => {
+        if (!answer.access_token) return showToast("Google sign-in did not finish. Please try again.");
+        googleLogin(answer.access_token);
+      },
+      error_callback: (error) => {
+        if (error.type === "popup_failed_to_open") showToast("Please allow pop-ups to sign in with Google.");
+      }
+    });
+  };
+  script.onerror = () => script.remove(); // tried again when the login opens the next time
+  document.head.appendChild(script);
+}
+
+async function googleLogin(token) {
+  googleLoginBtn.disabled = true;
+  try {
+    const user = await backendCall("customers/", { google: token, login: true });
+    closeLoginModal();
+    showToast(`✓ Signed in with Google as ${user.name}`);
+    currentUser.google = token; // to save a changed profile in the same account
+    setUserSession(user.name, user.phone, user.email, "Google");
+  } catch (error) {
+    showToast(error.message);
+  } finally {
+    googleLoginBtn.disabled = false;
+  }
+}
+
 if (googleLoginBtn) {
   googleLoginBtn.addEventListener("click", () => {
-    const enteredName = loginNameInput ? loginNameInput.value.trim() : "";
-    
-    // If user already typed name in login modal, use it!
-    if (enteredName) {
-      closeLoginModal();
-      setUserSession(enteredName, "9876543210", "", "Google");
-      showToast(`✓ Signed in with Google as ${enteredName}!`);
-      return;
-    }
-
-    // Otherwise show Google account picker modal
-    closeLoginModal();
-    if (googleModal) {
-      const googleUserDisplayName = document.getElementById("googleUserDisplayName");
-      if (googleUserDisplayName) googleUserDisplayName.textContent = "Vijay Kumar";
-      googleModal.classList.remove("hidden");
-    }
-  });
-}
-
-if (closeGoogleModalBtn && googleModal) {
-  closeGoogleModalBtn.addEventListener("click", () => {
-    googleModal.classList.add("hidden");
-  });
-}
-
-if (selectGoogleUserBtn) {
-  selectGoogleUserBtn.addEventListener("click", () => {
-    if (googleModal) googleModal.classList.add("hidden");
-    setUserSession("Vijay Kumar", "9876543210", "vijay.camper@gmail.com", "Google");
-    showToast("✓ Welcome Vijay Kumar! Signed in with Google. 3 Booking records loaded.");
+    if (googleClient) return googleClient.requestAccessToken();
+    loadGoogle();
+    showToast("Google is still loading. Please try again in a moment.");
   });
 }
 
@@ -2838,7 +2853,7 @@ const profileEditState = document.getElementById("profileEditState");
 function openEditProfileModal() {
   if (editProfileModal) {
     if (profileEditName) profileEditName.value = currentUser.name || "Vijay Kumar";
-    if (profileEditPhone) profileEditPhone.value = currentUser.phone || "9876543210";
+    if (profileEditPhone) profileEditPhone.value = currentUser.phone;
     if (profileEditEmail) profileEditEmail.value = currentUser.email || "vijay.camper@gmail.com";
     
     editProfileModal.classList.remove("hidden");

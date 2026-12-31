@@ -1447,6 +1447,8 @@
         </button>
       </form>
 
+      <!-- "Continue with Google": shown when the backend has a Google client ID -->
+      <div id="googleLogin" class="hidden">
       <!-- Divider -->
       <div class="relative flex py-4 items-center">
         <div class="flex-grow border-t border-gray-200"></div>
@@ -1468,43 +1470,11 @@
         </svg>
         <span>Continue with Google Account</span>
       </button>
+      </div>
 
       <p class="text-[11px] text-gray-400 text-center mt-4">
         By continuing, you agree to GOGOCamping's <a href="/policies/terms/" target="_blank" class="text-[#164e3f] underline font-medium">Terms</a> &amp; <a href="/policies/privacy/" target="_blank" class="text-[#164e3f] underline font-medium">Privacy Policy</a>.
       </p>
-    </div>
-  </div>
-
-  <!-- Google Account Select Modal -->
-  <div id="googleModal" class="fixed inset-0 z-50 bg-black/65 backdrop-blur-xs hidden flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl relative border border-gray-100 animate-fade-in">
-      <button id="closeGoogleModalBtn" class="absolute top-4 right-4 text-gray-400 hover:text-gray-700 p-1 rounded-full hover:bg-gray-100 transition">
-        <i data-lucide="x" class="w-5 h-5"></i>
-      </button>
-      
-      <div class="flex items-center gap-2 mb-4">
-        <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24">
-          <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
-          <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
-          <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
-          <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
-        </svg>
-        <span class="text-sm font-bold text-gray-800">Sign in with Google</span>
-      </div>
-
-      <p class="text-xs text-gray-500 mb-4">Choose an account to continue to <strong>GOGOCamping</strong></p>
-
-      <div class="space-y-2.5">
-        <button id="selectGoogleUserBtn" class="w-full p-3 rounded-2xl border border-gray-200 hover:border-[#164e3f] hover:bg-emerald-50/50 flex items-center gap-3 text-left transition group">
-          <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-emerald-600 to-teal-500 text-white font-extrabold flex items-center justify-center text-sm shadow-xs shrink-0">
-            V
-          </div>
-          <div class="overflow-hidden">
-            <p id="googleUserDisplayName" class="text-xs sm:text-sm font-bold text-gray-900 group-hover:text-[#164e3f]">Vijay Kumar</p>
-            <p class="text-[11px] text-gray-500 truncate">vijay.camper@gmail.com</p>
-          </div>
-        </button>
-      </div>
     </div>
   </div>
 
@@ -1850,5 +1820,5 @@
   <script src="/rental/calendar.js?v=7"></script>
   <!-- slot:events-data --><!-- /slot:events-data -->
   <script src="/events/events-data.js?v=6"></script>
-  <script src="/rental/app.js?v=49"></script>
+  <script src="/rental/app.js?v=51"></script>
   <script src="/scroll-lock.js"></script>

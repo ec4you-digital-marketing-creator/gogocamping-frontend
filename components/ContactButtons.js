@@ -1,9 +1,9 @@
 import { Camera, Phone } from "lucide-react";
 import "@/styles/contact-buttons.css";
 
-// Placeholder number, same as the footer and the rental page – replace with the real GOGO number
+// The GOGO number, also in the footers (SiteFooter.js, home.html), policies.js and events-event.html
 // (country code first, digits only).
-const PHONE = "911234567890";
+const PHONE = "918925842250";
 const WHATSAPP_TEXT = "Hi GOGOCamping, I'd like to know more about camping with you.";
 
 /** Floating WhatsApp / call / photos buttons at the bottom right (shown on every page with the navbar).
