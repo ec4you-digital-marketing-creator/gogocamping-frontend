@@ -50,12 +50,18 @@ jobs:
           PORT: ${{ secrets.VPS_PORT }}
           KEY: ${{ secrets.VPS_SSH_KEY }}
         run: |
+          stop() { echo "::error::$1"; exit 1; }
+          [ -n "$HOST" ] || stop "The secret VPS_HOST is empty or missing."
+          [ -n "$USER_NAME" ] || stop "The secret VPS_USERNAME is empty or missing."
+          [ -n "$KEY" ] || stop "The secret VPS_SSH_KEY is empty or missing."
           install -m 700 -d ~/.ssh
           printf '%s\n' "$KEY" | tr -d '\r' > ~/.ssh/vps
           chmod 600 ~/.ssh/vps
-          ssh-keyscan -T 15 -p "${PORT:-22}" "$HOST" > ~/.ssh/known_hosts
+          ssh-keygen -y -P '' -f ~/.ssh/vps > /dev/null 2>&1 || stop "VPS_SSH_KEY is not a usable private key: paste the whole private key file, from the BEGIN line to the END line, of a key without a passphrase."
+          ssh-keyscan -T 15 -p "${PORT:-22}" "$HOST" > ~/.ssh/known_hosts 2> /dev/null || true
+          [ -s ~/.ssh/known_hosts ] || stop "The VPS does not answer: check VPS_HOST and VPS_PORT, and that the VPS firewall allows SSH from GitHub."
           printf 'Host vps\n  HostName %s\n  User %s\n  Port %s\n  IdentityFile ~/.ssh/vps\n  IdentitiesOnly yes\n  BatchMode yes\n  ConnectTimeout 20\n' "$HOST" "$USER_NAME" "${PORT:-22}" > ~/.ssh/config
-          ssh vps true
+          ssh vps true || stop "The VPS refuses the login: the public key of VPS_SSH_KEY must be in ~/.ssh/authorized_keys of the user VPS_USERNAME."
 
       - name: Put the new version on the VPS
         env:
