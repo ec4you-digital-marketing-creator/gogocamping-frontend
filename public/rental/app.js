@@ -30,12 +30,15 @@ const PACKAGES = {
   }
 };
 
+// Texts from the backend (window.GOGO_RENTAL, put in the page by the server)
+if (window.GOGO_RENTAL) Object.keys(window.GOGO_RENTAL.packages).forEach((n) => { if (PACKAGES[n]) Object.assign(PACKAGES[n], window.GOGO_RENTAL.packages[n]); });
+
 let selectedPackage = PACKAGES[1];
 let currentQuantity = 1;
 let currentImageIndex = 0;
 
 // focus = which part of the photo stays in view when it is cropped to the frame
-const galleryImages = [
+const galleryImages = window.GOGO_RENTAL?.photos.length ? window.GOGO_RENTAL.photos : [
   { src: "camp_1.jpg", thumb: "camp_1-sm.jpg", alt: "Orange and grey tents pitched along the tree line", focus: "50% 60%" },
   { src: "camp_2.jpg", thumb: "camp_2-sm.jpg", alt: "Row of tents beside the campsite path", focus: "50% 75%" },
   { src: "camp_3.jpg", thumb: "camp_3-sm.jpg", alt: "Campers gathered around the evening campfire", focus: "50% 60%" },
@@ -100,6 +103,67 @@ const memberLoginBanner = document.getElementById("memberLoginBanner");
 const camper1NameInput = document.getElementById("camper1NameInput");
 const toast = document.getElementById("toastNotification");
 const toastMessage = document.getElementById("toastMessage");
+
+// ===== Backend (Django, through /api/rental/) =====
+// Without window.GOGO_RENTAL the page works on its own, with everything saved in this browser only.
+async function backendCall(path, data) {
+  let res;
+  try {
+    res = await fetch("/api/rental/" + path, data ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) } : { cache: "no-store" });
+  } catch (e) {
+    throw new Error("No internet connection. Please try again.");
+  }
+  const answer = await res.json().catch(() => ({}));
+  if (!res.ok) throw Object.assign(new Error(answer.error || "Something went wrong. Please try again."), { code: answer.code });
+  return answer;
+}
+// Newest prices and free places; the page keeps what it has when the backend cannot be reached
+async function refreshFromBackend() {
+  if (!window.GOGO_RENTAL) return;
+  const fresh = await backendCall("").catch(() => null);
+  if (!fresh) return;
+  const old = window.GOGO_RENTAL;
+  const changed = (part) => JSON.stringify(old[part]) !== JSON.stringify(fresh[part]);
+  const prices = changed("pricing"), calendar = changed("calendar");
+  Object.assign(old, { pricing: fresh.pricing, calendar: fresh.calendar });
+  if (prices) window.dispatchEvent(new CustomEvent("gogo-pricing-change"));
+  if (calendar) window.dispatchEvent(new CustomEvent("gogo-calendar-change"));
+}
+document.addEventListener("DOMContentLoaded", refreshFromBackend);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) refreshFromBackend(); });
+
+// The same booking sent again (bad connection) keeps its id, so it is saved once
+let lastRequest = { id: "", text: "" };
+async function saveBooking(details) {
+  const text = JSON.stringify(details);
+  if (text !== lastRequest.text) lastRequest = { id: Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, "0")).join(""), text: text };
+  return backendCall("bookings/", Object.assign({ requestId: lastRequest.id }, details));
+}
+// Photos are made smaller first, PDFs go as they are
+async function readIdFile(file) {
+  if (/^image\//.test(file.type)) {
+    const img = await createImageBitmap(file);
+    const scale = Math.min(1, 1600 / Math.max(img.width, img.height));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.round(img.width * scale);
+    canvas.height = Math.round(img.height * scale);
+    canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+    return canvas.toDataURL("image/jpeg", 0.85);
+  }
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = () => reject(reader.error);
+    reader.readAsDataURL(file);
+  });
+}
+async function sendLeaderId(file, key) {
+  try {
+    await backendCall("id/" + key + "/", { front: await readIdFile(file) });
+  } catch (e) {
+    showToast("Your booking is saved, but the ID could not be uploaded. Please bring it with you.");
+  }
+}
 
 // Format Indian Rupee Currency
 function formatCurrency(amount) {
@@ -1134,6 +1198,7 @@ var KIDS_MENU = [
     ["Idiyappam", "veg"], ["Rice & dal", "veg"], ["Egg omelette (mild)", "nonveg"], ["Mild chicken curry & rice", "nonveg"]
   ] }
 ];
+if (window.GOGO_RENTAL) KIDS_MENU.forEach((m) => { m.items = window.GOGO_RENTAL.kidsMenu[m.key]; });
 var KIDS_MENU_SKIP = "We'll bring our own food";
 const kmEsc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
@@ -1748,10 +1813,11 @@ function checkPayFields() {
 // Copy UPI ID button
 if (copyUpiBtn) {
   copyUpiBtn.addEventListener("click", () => {
-    navigator.clipboard.writeText("gogocamping@upi").then(() => {
+    const upiId = document.getElementById("upiIdText").textContent.trim();
+    navigator.clipboard.writeText(upiId).then(() => {
       copyUpiBtn.textContent = "Copied";
       setTimeout(() => { copyUpiBtn.textContent = "Copy"; }, 2000);
-    }, () => showToast("Could not copy. The UPI ID is gogocamping@upi"));
+    }, () => showToast("Could not copy. The UPI ID is " + upiId));
   });
 }
 
@@ -1799,7 +1865,7 @@ confirmRedirectBtn.addEventListener("click", () => {
     Securing Booking...
   `;
 
-  setTimeout(() => {
+  Promise.all([refreshFromBackend(), new Promise((done) => setTimeout(done, 800))]).then(() => {
     bookingModal.classList.add("hidden");
     confirmRedirectBtn.disabled = false;
     confirmRedirectBtn.innerHTML = `
@@ -1808,12 +1874,29 @@ confirmRedirectBtn.addEventListener("click", () => {
     `;
     if (window.lucide) lucide.createIcons();
 
+    if (!requireTripDate()) return; // the day filled up in the meantime
     // Render & Show Payment Modal
+    showPayError("");
     renderPaymentModalUI();
     switchPayTab(tabPayQr, payViewQr);
     paymentModal.classList.remove("hidden");
   }, 800);
 });
+
+// Why the booking could not be saved: stays above the pay button until the next try
+function showPayError(message) {
+  let el = document.getElementById("payError");
+  if (!el) {
+    if (!message) return;
+    el = document.createElement("p");
+    el.id = "payError";
+    el.setAttribute("role", "alert");
+    el.className = "pay-error";
+    payNowBtn.before(el);
+  }
+  el.textContent = message;
+  el.hidden = !message;
+}
 
 // Global Pending Action Tracker for Login Redirection
 let pendingAction = null; // 'booking' | 'confirm_pay'
@@ -1839,10 +1922,8 @@ if (payNowBtn) {
       Processing...
     `;
 
-    setTimeout(() => {
-      paymentModal.classList.add("hidden");
-      payNowBtn.disabled = false;
-
+    showPayError("");
+    setTimeout(async () => {
       if (!window.GogoCalendar.dayStatus(selectedTripDate(), camperCount).bookable) {
         payNowBtn.disabled = false;
         if (paymentModal) paymentModal.classList.add("hidden");
@@ -1874,11 +1955,52 @@ if (payNowBtn) {
       const grandTotal = payQuote.total + totalAddonsSum;
 
       // Extract User Contact Data
-      const randomOrderId = `#GOGO-2026-${Math.floor(10000 + Math.random() * 90000)}`;
       const lead = leadDetails || readLeadDetails() || {};
       const leadName = lead.name || (currentUser.isLoggedIn ? currentUser.name : "Guest");
       const leadPhone = lead.phone || (currentUser.isLoggedIn && currentUser.phone ? currentUser.phone : "");
       const leadEmail = lead.email || (currentUser.isLoggedIn && currentUser.email ? currentUser.email : "");
+
+      // Save it in the backend; only then is it a booking
+      let saved = null;
+      if (window.GOGO_RENTAL) {
+        paymentModal.inert = true; // nothing changes while it is being saved
+        try {
+          saved = await saveBooking({
+            camperCount: camperCount,
+            tripDate: selectedTripDate(),
+            vegCount: vegMeals,
+            nonVegCount: nonVegMeals,
+            total: grandTotal,
+            leadName: leadName,
+            phone: leadPhone,
+            altPhone: lead.alt || "",
+            email: leadEmail,
+            state: document.getElementById("contactState")?.value || "",
+            whatsappUpdates: !!document.getElementById("whatsappToggle")?.checked,
+            aadhaarLast4: lead.idProof?.type === "Aadhaar" ? lead.idProof.masked.slice(-4) : "",
+            leaderIsCamper: leaderCamping,
+            campers: readOtherCampers().map((c) => ({ name: c.name, age: c.age, phone: c.phone })),
+            children: kidsDob.slice(0, kidsUnder4).map((dob, i) => ({ dob: dob, menu: kidsMenus[i] })),
+            events: pickedNames(),
+            paymentMethod: selectedPayMethod,
+            policyAcceptedAt: policyAcceptedAt()
+          });
+        } catch (err) {
+          paymentModal.inert = false;
+          payNowBtn.disabled = false;
+          await refreshFromBackend();
+          renderPaymentModalUI();
+          showPayError(err.message + (selectedPayMethod === "UPI QR Code" ? " If you have already paid, please call us." : ""));
+          return;
+        }
+        paymentModal.inert = false;
+        refreshFromBackend();
+      }
+      paymentModal.classList.add("hidden");
+      payNowBtn.disabled = false;
+      const randomOrderId = saved ? "#" + saved.number : `#GOGO-2026-${Math.floor(10000 + Math.random() * 90000)}`;
+      const idFile = document.getElementById("idUpload")?.files?.[0];
+      if (saved && idFile) sendLeaderId(idFile, saved.leaderIdKey);
 
       // Populate Success Modal Data
       const successOrderId = document.getElementById("successOrderId");
@@ -1929,6 +2051,7 @@ if (payNowBtn) {
 
         const newBookingRecord = {
           id: randomOrderId,
+          key: saved ? saved.key : undefined, // reads its status from the backend
           leadName: leadName,
           phone: leadPhone,
           email: leadEmail,
@@ -2194,6 +2317,10 @@ function setUserSession(name, phone, email, loginMethod) {
     : (currentUser.name.toLowerCase().replace(/\s+/g, ".") + "@gmail.com");
   currentUser.initial = getInitial(currentUser.name);
   saveMemberAccount(currentUser, previousPhone, loginMethod);
+  // "Continue with Google" is still a sample account, so it is not sent
+  if (window.GOGO_RENTAL && loginMethod !== "Google") {
+    backendCall("customers/", { name: currentUser.name, phone: currentUser.phone, email: email || "", login: !!loginMethod }).catch(() => {});
+  }
 
   updateNavbarUI();
   prefillCamperDetails();
@@ -2656,7 +2783,25 @@ const mobileHistoryBtn = document.getElementById("mobileHistoryBtn");
 const bookingHistoryModal = document.getElementById("bookingHistoryModal");
 const closeHistoryModalBtn = document.getElementById("closeHistoryModalBtn");
 
+// Status of this browser's own bookings, as set by the team (for example "Cancelled")
+async function refreshBookingStatuses() {
+  const list = JSON.parse(localStorage.getItem("gogo_bookings_db") || "[]");
+  const own = list.filter((b) => b.key);
+  if (!window.GOGO_RENTAL || !own.length) return;
+  const answers = await Promise.all(own.map((b) => backendCall("bookings/" + b.key + "/").catch(() => null)));
+  let changed = false;
+  answers.forEach((a, i) => {
+    if (!a || (own[i].status === a.status && own[i].tripDate === a.tripDate)) return;
+    Object.assign(own[i], { status: a.status, tripDate: a.tripDate });
+    changed = true;
+  });
+  if (!changed) return;
+  localStorage.setItem("gogo_bookings_db", JSON.stringify(list));
+  setHistoryTab(historyTabAll, "all");
+}
+
 function openBookingHistoryModal() {
+  refreshBookingStatuses();
   if (bookingHistoryModal) {
     renderBookingHistory('all');
     bookingHistoryModal.classList.remove("hidden");

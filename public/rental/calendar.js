@@ -18,6 +18,8 @@
   function read(key, fallback) { try { var v = JSON.parse(localStorage.getItem(key) || "null"); return v == null ? fallback : v; } catch (e) { return fallback; } }
 
   function getSettings() {
+    // Pages connected to the backend: its rules and booked places count, not the ones saved in this browser
+    if (window.GOGO_RENTAL) return Object.assign(clone(DEFAULTS), window.GOGO_RENTAL.calendar);
     var s = read(KEY, null);
     var out = clone(DEFAULTS);
     if (s && typeof s === "object") {
@@ -66,6 +68,7 @@
     return (list || bookings()).filter(function (b) { return b.tripDate === dateStr && b.status !== "Cancelled" && b.type !== "event"; });
   }
   function bookedOn(dateStr, list) {
+    if (window.GOGO_RENTAL) return window.GOGO_RENTAL.calendar.booked[dateStr] || 0;
     return bookingsOn(dateStr, list).reduce(function (s, b) { return s + (parseInt(b.camperCount, 10) || 1); }, 0);
   }
 

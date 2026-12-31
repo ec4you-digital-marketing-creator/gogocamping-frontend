@@ -1,0 +1,67 @@
+# Builds the website and puts it on the VPS after every push to main (or by hand: Actions > Deploy > Run workflow).
+# Secrets:   VPS_HOST, VPS_USERNAME, VPS_PORT, VPS_SSH_KEY, PROJECT_PATH
+# Variables (optional): APP_PORT      port the website runs on, 3000 when not set
+#                       GOGO_API_URL  address of the Django backend; without it the pages show their own content
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      APP_PORT: ${{ vars.APP_PORT || '3000' }}
+      GOGO_API_URL: ${{ vars.GOGO_API_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build
+        run: npm run build
+        env:
+          BUILD_STANDALONE: "1"
+
+      - name: Pack
+        run: |
+          cp -r public content .next/standalone/
+          cp -r .next/static .next/standalone/.next/static
+          tar -czf site.tgz -C .next/standalone .
+
+      - name: Connect to the VPS
+        env:
+          HOST: ${{ secrets.VPS_HOST }}
+          USER_NAME: ${{ secrets.VPS_USERNAME }}
+          PORT: ${{ secrets.VPS_PORT }}
+          KEY: ${{ secrets.VPS_SSH_KEY }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$KEY" | tr -d '\r' > ~/.ssh/vps
+          chmod 600 ~/.ssh/vps
+          ssh-keyscan -T 15 -p "${PORT:-22}" "$HOST" > ~/.ssh/known_hosts
+          printf 'Host vps\n  HostName %s\n  User %s\n  Port %s\n  IdentityFile ~/.ssh/vps\n  IdentitiesOnly yes\n  BatchMode yes\n  ConnectTimeout 20\n' "$HOST" "$USER_NAME" "${PORT:-22}" > ~/.ssh/config
+          ssh vps true
+
+      - name: Put the new version on the VPS
+        env:
+          PROJECT_PATH: ${{ secrets.PROJECT_PATH }}
+        run: |
+          upload="gogo-frontend-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          scp site.tgz "vps:$upload.tgz"
+          scp deploy/activate.sh "vps:$upload.sh"
+          ssh vps "bash $upload.sh $(printf '%q' "$PROJECT_PATH") $upload.tgz $GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT $APP_PORT $(printf '%q' "$GOGO_API_URL"); code=\$?; rm -f $upload.sh $upload.tgz; exit \$code"

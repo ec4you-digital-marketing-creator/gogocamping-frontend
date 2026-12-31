@@ -1,5 +1,5 @@
 <!-- Converted from blogs/index.html: the original <head> scripts and links come first, then the <body>. -->
-<script src="../tablet-zoom.js?v=3"></script>
+<script src="/tablet-zoom.js?v=3"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chelsea+Market&family=IBM+Plex+Mono:wght@400;500&family=Caveat:wght@400;500;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
@@ -30,6 +30,7 @@
     </section>
 
     <!-- ================= FEATURED NOTE ================= -->
+    <!-- slot:featured -->
     <section id="jawadhu-hills" class="max-w-[1076px] mx-auto px-6 pt-14 pb-20 scroll-mt-6">
       <div class="flex items-end justify-between gap-4">
         <p class="fn-label text-[#3b4a3c]">A note worth starting with</p>
@@ -39,11 +40,11 @@
         <!-- on desktop the photo is as tall as the text beside it -->
         <figure class="flex flex-col relative lg:mb-8">
           <div class="relative lg:flex-1 lg:min-h-[380px]">
-            <img src="../assests/fieldnotes/hills-dawn.jpg" alt="Misty hills from camp before sunrise" class="w-full h-[360px] sm:h-[480px] lg:absolute lg:inset-0 lg:h-full object-cover">
+            <img src="/assests/fieldnotes/hills-dawn.jpg" alt="Misty hills from camp before sunrise" class="w-full h-[360px] sm:h-[480px] lg:absolute lg:inset-0 lg:h-full object-cover">
             <span class="fn-tag absolute top-6 left-6 -rotate-2">JAWADHU / 05:42 AM</span>
             <div class="fn-polaroid absolute -bottom-6 right-3 sm:right-4 w-[160px] sm:w-[182px] rotate-[4deg]">
               <span class="fn-tape w-[100px] -top-2 left-8 rotate-1"></span>
-              <img src="../assests/fieldnotes/fern-polaroid.jpg" alt="A fern catching the morning light" class="w-full h-[120px] sm:h-[132px] object-cover">
+              <img src="/assests/fieldnotes/fern-polaroid.jpg" alt="A fern catching the morning light" class="w-full h-[120px] sm:h-[132px] object-cover">
               <span class="fn-hand absolute left-3 bottom-1.5 text-[18px] text-[#3f453c]">still waking up</span>
             </div>
           </div>
@@ -57,7 +58,7 @@
           <h2 class="fn-display text-[36px] sm:text-[44px] leading-[1.05] mt-5">The Hills Before the World Wakes</h2>
           <p class="text-[15px] leading-[22px] text-[var(--fn-body)] mt-6 max-w-[390px]">No alarm. No snooze button. Just birds, a little breeze and a valley slowly coming to life. If you told us we'd be happily awake by 7 AM, we'd probably ask if you were feeling alright.</p>
           <p class="fn-mono text-[11px] uppercase text-[#6c7268] mt-7">18 Sep 2026 · 05:42 AM · 2 min read</p>
-          <a href="hills-before-the-world-wakes.html" class="fn-link mt-5">Come along for the morning <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i></a>
+          <a href="/blogs/hills-before-the-world-wakes/" class="fn-link mt-5">Come along for the morning <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i></a>
           <div class="flex items-center gap-3 mt-9">
             <svg width="70" height="26" viewBox="0 0 70 26" fill="none" stroke="#8A5242" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M66 18 C52 2 22 2 6 16" /><path d="M6 16 L12 6 M6 16 L16 18" /></svg>
             <span class="fn-hand text-[25px] text-[var(--fn-rust)] -rotate-2">best read slowly</span>
@@ -65,16 +66,18 @@
         </div>
       </div>
     </section>
+    <!-- /slot:featured -->
 
     <!-- ================= PLACES WORTH THE DRIVE (single blog pages) ================= -->
+    <!-- slot:places -->
     <section id="places" class="max-w-[1076px] mx-auto px-6 pb-20 scroll-mt-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-6 border-b border-[#cfc9ba]">
         <h2 class="fn-display text-[30px] sm:text-[34px] leading-none">Places worth the drive</h2>
         <p class="fn-hand text-[24px] text-[var(--fn-rust)]">read before you ride up.</p>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-8 pt-9">
-          <a href="jawadhu-hills.html" class="fn-place group block bg-[#FBF8F0] p-4 shadow-[0_10px_24px_-14px_rgba(0,0,0,.35)]">
-            <div class="fn-card-img"><img src="../assests/figma/hero-bg.jpg" alt="Forested ridges of the Jawadhu Hills" class="w-full h-[240px] object-cover"></div>
+          <a href="/blogs/jawadhu-hills/" class="fn-place group block bg-[#FBF8F0] p-4 shadow-[0_10px_24px_-14px_rgba(0,0,0,.35)]">
+            <div class="fn-card-img"><img src="/assests/figma/hero-bg.jpg" alt="Forested ridges of the Jawadhu Hills" class="w-full h-[240px] object-cover"></div>
             <p class="fn-label text-[#3b4a3c] mt-5">Destination · Jawadhu</p>
             <h3 class="fn-display text-[27px] leading-tight mt-2">When the Hills Take Flight: The Fascinating Butterfly Migration of Jawadhu Hills</h3>
             <p class="text-[14.5px] leading-[22px] text-[var(--fn-body)] mt-2">Every year, nature sets millions of tiny travellers in motion. And sometimes, the Jawadhu Hills become part of their remarkable journey.</p>
@@ -83,8 +86,8 @@
               <span class="fn-mono text-[11px] uppercase text-[#6c7268]">3 min read</span>
             </div>
           </a>
-          <a href="kullar-kugai.html" class="fn-place group block bg-[#FBF8F0] p-4 shadow-[0_10px_24px_-14px_rgba(0,0,0,.35)]">
-            <div class="fn-card-img"><img src="../assests/fieldnotes/forest-path.jpg" alt="A red-earth forest trail in the Jawadhu Hills" class="w-full h-[240px] object-cover"></div>
+          <a href="/blogs/kullar-kugai/" class="fn-place group block bg-[#FBF8F0] p-4 shadow-[0_10px_24px_-14px_rgba(0,0,0,.35)]">
+            <div class="fn-card-img"><img src="/assests/fieldnotes/forest-path.jpg" alt="A red-earth forest trail in the Jawadhu Hills" class="w-full h-[240px] object-cover"></div>
             <p class="fn-label text-[#3b4a3c] mt-5">Trek · Jawadhu</p>
             <h3 class="fn-display text-[27px] leading-tight mt-2">Kullar Kugai: Why Are They Called the Dwarf Caves?</h3>
             <p class="text-[14.5px] leading-[22px] text-[var(--fn-body)] mt-2">Hidden in the forests of the Jawadhu Hills, near Polur, are some rather unusual stone structures. Their openings are barely two feet high, and they go by an equally unusual name: Kullar Kugai.</p>
@@ -95,6 +98,7 @@
           </a>
       </div>
     </section>
+    <!-- /slot:places -->
 
     <!-- ================= LEAF THROUGH THE NOTES ================= -->
     <section class="bg-[var(--fn-paper)] pt-16 pb-14">
@@ -109,26 +113,28 @@
             <button type="button" class="fn-chip" data-cat="stars">Under the stars</button>
             <button type="button" class="fn-chip" data-cat="know">Good to know</button>
           </div>
-          <span id="fnCount" class="fn-label text-[#6c7268] sm:ml-auto">02 notes</span>
+          <span id="fnCount" class="fn-label text-[#6c7268] sm:ml-auto"><!-- slot:note-count -->02 notes<!-- /slot:note-count --></span>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-[1fr_380px] gap-10 md:gap-14 pt-11">
+          <!-- slot:notes --><div class="fn-notes">
           <article class="fn-note" data-cat="stars">
             <div class="fn-card-img relative">
-              <img src="../assests/fieldnotes/night-tent.jpg" alt="A lit tent under the Milky Way" class="w-full h-[268px] md:h-[380px] object-cover">
+              <img src="/assests/fieldnotes/night-tent.jpg" alt="A lit tent under the Milky Way" class="w-full h-[268px] md:h-[380px] object-cover">
               <span class="fn-hand absolute top-6 right-7 text-[25px] leading-[30px] text-white -rotate-6">lights off.<br>eyes up.</span>
             </div>
             <p class="fn-label text-[#3b4a3c] mt-5">Under the stars · 12 Sep 2026</p>
             <h3 class="fn-display text-[25px] leading-tight mt-3">A Sky With No Off Switch</h3>
             <p class="text-[14.5px] leading-[22px] text-[var(--fn-body)] mt-3">You don't need a telescope, an astronomy app or even a clue about constellations. Just a clear night under the Jawadhu sky.</p>
             <div class="flex items-center justify-between mt-5">
-              <a href="sky-with-no-off-switch.html" class="fn-link">Read the note <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i></a>
+              <a href="/blogs/sky-with-no-off-switch/" class="fn-link">Read the note <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i></a>
               <span class="fn-mono text-[11px] text-[#6c7268]">09:18 PM / 2 MIN</span>
             </div>
           </article>
+          </div>
 
           <article class="fn-note" data-cat="know">
-            <div class="bg-[#E9E2D0] px-6 pt-7 pb-6 rotate-[1.5deg] shadow-[0_10px_24px_-14px_rgba(0,0,0,.35)] md:mt-6">
+            <div class="bg-[#E9E2D0] px-6 pt-7 pb-6 rotate-[1.5deg] shadow-[0_10px_24px_-14px_rgba(0,0,0,.35)] md:mt-1">
               <div class="flex justify-between fn-label text-[#3b4a3c]"><span>Good to know</span><span class="text-[#6c7268]">P. 06</span></div>
               <h3 class="fn-display text-[24px] leading-[1.1] mt-4">A little less luggage. A little more outside.</h3>
               <ul id="fnChecklist" class="mt-5 text-[14px] text-[#2f352d]">
@@ -138,10 +144,10 @@
                 <li class="flex items-center gap-3 py-3 border-b border-[#cbc4b0] cursor-pointer select-none"><span class="fn-check"></span>A torch (not just your phone)</li>
               </ul>
               <p class="fn-hand text-[22px] text-[#7b7a5d] mt-4">the actual useful list</p>
-              <a href="../#fieldguide" class="fn-link mt-2">The full camp checklist <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i></a>
+              <a href="/#field-guide" class="fn-link mt-2">The full camp checklist <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i></a>
             </div>
             <p class="fn-mono text-[11px] uppercase text-[#6c7268] mt-6">03 Sep 2026 / 4 min read</p>
-          </article>
+          </article><!-- /slot:notes -->
         </div>
 
         <p id="fnEmpty" class="hidden fn-hand text-[24px] text-[var(--fn-rust)] pt-10">Nothing here yet – try another notebook tab.</p>
@@ -158,7 +164,7 @@
           </div>
           <div class="flex flex-col items-start md:items-end gap-3">
             <p class="fn-hand text-[26px] text-[#2f3d2d] -rotate-2">Not everything needs a whole story.</p>
-            <a href="write.html" class="inline-flex items-center gap-2 h-[44px] px-5 rounded-full bg-[var(--fn-forest)] hover:bg-[#1c3024] text-[#F6F2E8] text-[13px] font-semibold"><i data-lucide="pen-line" class="w-4 h-4"></i> Write your own note</a>
+            <a href="/blogs/write/" class="inline-flex items-center gap-2 h-[44px] px-5 rounded-full bg-[var(--fn-forest)] hover:bg-[#1c3024] text-[#F6F2E8] text-[13px] font-semibold"><i data-lucide="pen-line" class="w-4 h-4"></i> Write your own note</a>
           </div>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-3 pt-8">
@@ -172,7 +178,7 @@
           </div>
           <div class="md:px-7 md:border-l md:border-[#3d4f3a] py-8 md:py-0 border-t md:border-t-0 border-[#3d4f3a]">
             <div class="flex items-center gap-6">
-              <svg width="64" height="66" viewBox="0 0 64 66" fill="none" stroke="#1f2d22" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="54" height="18" transform="rotate(-14 4 10)" /><path d="M42 50 L30 64 L56 64 Z" /><path d="M42 40 L42 50" /></svg>
+              <svg class="overflow-visible" width="64" height="66" viewBox="0 0 64 66" fill="none" stroke="#1f2d22" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="54" height="18" transform="rotate(-14 4 10)" /><path d="M42 50 L30 64 L56 64 Z" /><path d="M42 40 L42 50" /></svg>
               <span class="fn-hand text-[24px] text-[#1f2d22] rotate-3">a little perspective</span>
             </div>
             <p class="fn-label text-[#2f3d2d] mt-5">12 Sep / 21:30 / Looking up</p>
@@ -188,13 +194,13 @@
           </div>
         </div>
 
-        <!-- Notes written by campers on write.html -->
-        <div id="guestNotesWrap" class="hidden mt-12 pt-8 border-t border-[#3d4f3a]">
+        <!-- Notes written by campers on the /blogs/write/ page -->
+        <div id="camper-notes" class="scroll-mt-24 hidden mt-12 pt-8 border-t border-[#3d4f3a]">
           <div class="flex items-end justify-between gap-3">
             <p class="fn-label text-[#2f3d2d]">From our campers' notebooks</p>
-            <a href="write.html" class="fn-hand text-[22px] text-[#1f2d22] underline underline-offset-4">add yours →</a>
+            <a href="/blogs/write/" class="fn-hand text-[22px] text-[#1f2d22] underline underline-offset-4">add yours →</a>
           </div>
-          <div id="guestNotes" class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6"></div>
+          <div id="guestNotes" class="grid grid-cols-1 md:grid-cols-3 mt-4"></div>
         </div>
       </div>
     </section>
@@ -233,8 +239,6 @@
             <a href="/plan-your-visit/" class="hover:underline">Plan your visit</a>
             <a href="/gallery/" class="hover:underline">Gallery</a>
             <a href="/blogs/" class="hover:underline">Blogs</a>
-            <a href="#" class="hover:underline inline-flex items-center gap-1">Instagram <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i></a>
-            <a href="../#fieldguide" class="hover:underline inline-flex items-center gap-1">Get in touch <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i></a>
           </div>
         </div>
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-10">
@@ -248,6 +252,7 @@
     </section>
   </main>
 
+  <script src="/camper-notes.js?v=8"></script>
   <script>
   (function () {
     // Notebook tabs: filter the notes
@@ -272,28 +277,23 @@
       e.preventDefault();
       var email = document.getElementById('fnEmail').value.trim();
       try { var list = JSON.parse(localStorage.getItem('gogo_newsletter') || '[]'); if (list.indexOf(email) < 0) list.push(email); localStorage.setItem('gogo_newsletter', JSON.stringify(list)); } catch (err) {}
+      fetch('/api/newsletter/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: email }) }).catch(function () {}); // becomes a lead in the admin
       document.getElementById('fnEmail').value = '';
       document.getElementById('fnNewsMsg').textContent = 'Thank you! The next field note will find you.';
     });
 
-    // Campers' notes (saved by write.html)
-    (function () {
-      var notes = [];
-      try { notes = JSON.parse(localStorage.getItem('gogo_pocket_notes') || '[]'); } catch (e) {}
+    // Campers' notes (written on the /blogs/write/ page)
+    CamperNotes.list().then(function (notes) {
       if (!notes.length) return;
-      var esc = function (s) { return String(s || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
-      document.getElementById('guestNotesWrap').classList.remove('hidden');
-      document.getElementById('guestNotes').innerHTML = notes.slice().reverse().map(function (n, i) {
-        var d = new Date(n.createdAt);
-        return '<article class="bg-[#F6F2E8] p-5 shadow-[0_10px_24px_-14px_rgba(0,0,0,.35)] ' + (i % 2 ? 'rotate-[1deg]' : '-rotate-[1deg]') + '">' +
-          (n.photo ? '<img src="' + n.photo + '" alt="" class="w-full h-[170px] object-cover mb-4">' : '') +
-          '<div class="flex justify-between fn-label text-[#3b4a3c]"><span>' + esc(n.place || 'At camp') + '</span><span>' + d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short' }) + '</span></div>' +
-          '<p class="fn-hand text-[26px] leading-[30px] text-[#1f2d22] mt-3">' + esc(n.headline) + '</p>' +
-          (n.story ? '<p class="text-[14px] leading-[22px] text-[#3f453c] mt-2 whitespace-pre-line">' + esc(n.story) + '</p>' : '') +
-          '<div class="flex items-end gap-4 mt-3"><p class="fn-hand text-[20px] text-[var(--fn-rust)] min-w-0 break-words">— ' + esc(n.name || 'a camper') + '</p>' +
-          (n.id ? '<a href="write.html?edit=' + encodeURIComponent(n.id) + '" class="fn-link shrink-0 py-1" aria-label="Edit this note"><i data-lucide="pencil" class="w-3.5 h-3.5"></i> Edit</a>' : '') + '</div></article>';
-      }).join('');
-    })();
+      document.getElementById('camper-notes').classList.remove('hidden');
+      document.getElementById('guestNotes').innerHTML = notes.map(function (n) { return '<article class="fn-camper">' + CamperNotes.html(n) + '</article>'; }).join('');
+      window.lucide && lucide.createIcons();
+      // Coming from "write a note": go to the notes once the photos and fonts have settled
+      if (location.hash === '#camper-notes') {
+        var show = function () { document.fonts.ready.then(function () { document.getElementById('camper-notes').scrollIntoView(); }); };
+        if (document.readyState === 'complete') show(); else window.addEventListener('load', show);
+      }
+    });
 
     window.lucide && lucide.createIcons();
   })();

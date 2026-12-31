@@ -69,6 +69,7 @@
   (function () {
     var UPLOADS_KEY = "gogo_id_uploads";
     var params = new URLSearchParams(location.search);
+    var ownKey = params.get("k"); // link of a booking in the backend; the older links have ?b= and ?c=
     var bookingId = params.get("b");
     var camperNo = parseInt(params.get("c"), 10);
     var $ = function (id) { return document.getElementById(id); };
@@ -76,17 +77,31 @@
 
     function read(key, fallback) { try { return JSON.parse(localStorage.getItem(key) || "null") || fallback; } catch (e) { return fallback; } }
 
-    if (!bookingId || !camperNo) { show("badLink"); window.lucide && lucide.createIcons(); return; }
+    if (!ownKey && (!bookingId || !camperNo)) { show("badLink"); window.lucide && lucide.createIcons(); return; }
 
     var booking = (read("gogo_bookings_db", [])).find(function (x) { return x.id === bookingId; }) || null;
     var camper = booking && Array.isArray(booking.campers) ? booking.campers.find(function (x) { return x.no === camperNo; }) : null;
+    function tripLine(day) { $("tripLine").textContent = " · check-in " + new Date(day + "T12:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }); }
     $("camperName").textContent = (camper && camper.name) || params.get("n") || ("Camper " + camperNo);
     $("bookingId").textContent = bookingId;
     var trip = (booking && booking.tripDate) || params.get("d");
-    if (trip) $("tripLine").textContent = " · check-in " + new Date(trip + "T12:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+    if (trip) tripLine(trip);
 
     var key = bookingId + "|" + camperNo;
-    show(read(UPLOADS_KEY, {})[key] ? "doneCard" : "uploadCard");
+    function backend(data) {
+      return fetch("/api/rental/id/" + encodeURIComponent(ownKey) + "/", data ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) } : { cache: "no-store" })
+        .then(function (res) { return res.json().catch(function () { return {}; }).then(function (answer) {
+          if (!res.ok) throw new Error(answer.error || "Upload failed. Please try again.");
+          return answer;
+        }); }, function () { throw new Error("No internet connection. Please try again."); });
+    }
+    if (ownKey) backend().then(function (guest) {
+      $("camperName").textContent = guest.name;
+      $("bookingId").textContent = "#" + guest.booking;
+      tripLine(guest.tripDate);
+      show(guest.uploaded ? "doneCard" : "uploadCard");
+    }, function () { show("badLink"); });
+    else show(read(UPLOADS_KEY, {})[key] ? "doneCard" : "uploadCard");
 
     // Shrink the photo so it is quick to upload (max 1400px, JPEG)
     function compress(file) {
@@ -126,6 +141,14 @@
 
     $("submitBtn").addEventListener("click", function () {
       if (!picked.front) { error("Please add a photo of the front side of your Aadhaar card."); return; }
+      if (ownKey) {
+        error("");
+        $("submitBtn").disabled = true;
+        backend({ front: picked.front.dataUrl, back: picked.back ? picked.back.dataUrl : null })
+          .then(function () { show("doneCard"); }, function (e) { error(e.message); })
+          .then(function () { $("submitBtn").disabled = false; });
+        return;
+      }
       var uploads = read(UPLOADS_KEY, {});
       uploads[key] = {
         bookingId: bookingId, camperNo: camperNo, name: $("camperName").textContent,

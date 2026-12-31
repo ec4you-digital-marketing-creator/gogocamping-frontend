@@ -5,7 +5,7 @@ import { useEffect } from "react";
 /**
  * After React hydrates, it puts back the server <title> and adds its own
  * <meta name="viewport">. The page scripts may have changed both before that
- * (events/event.html sets the event name as the title; tablet-zoom.js sets the
+ * (the event page sets the event name as the title; tablet-zoom.js sets the
  * tablet viewport), so keep what the page scripts set, as on the static site.
  */
 export default function LegacyHeadSync() {

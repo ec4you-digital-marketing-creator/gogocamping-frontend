@@ -7,7 +7,7 @@
 
   function toast(msg) { var t = $("toast"); t.textContent = msg; t.classList.remove("hidden"); clearTimeout(toast._t); toast._t = setTimeout(function () { t.classList.add("hidden"); }, 2400); }
   function change(fn, msg) { var s = A.settings(); fn(s); A.save(s); toast(msg); }
-  function link(id) { return location.origin + "/rental/cms/" + (A.pagesFor(A.settings().admins[id])[0] || { href: "./" }).href.replace("./", "") + "?as=" + id; }
+  function link(id) { return location.origin + (A.pagesFor(A.settings().admins[id])[0] || { href: "/rental/cms/" }).href + "?as=" + id; }
   function counts(id) {
     var bookings = []; try { bookings = JSON.parse(localStorage.getItem("gogo_bookings_db") || "[]"); } catch (e) {}
     var n = function (list) { return list.filter(function (x) { return x.assignedTo === id; }).length; };

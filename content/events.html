@@ -1,5 +1,5 @@
 <!-- Converted from events/index.html: the original <head> scripts and links come first, then the <body>. -->
-<script src="../tablet-zoom.js?v=3"></script>
+<script src="/tablet-zoom.js?v=3"></script>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..800&family=Fraunces:opsz,wght@9..144,500..800&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@latest"></script>
 
@@ -10,7 +10,7 @@
     <div>
       <p class="font-semibold text-[#A8462D] text-sm uppercase tracking-wider">Events at GOGO</p>
       <h1 class="font-serif text-4xl sm:text-5xl font-bold mt-1">What would you like to do?</h1>
-      <p class="text-[#55594f] mt-2 max-w-2xl">What is happening at GOGO – sky events like meteor showers that you can enjoy on any <a href="../rental/" class="underline font-semibold">regular camping stay</a>, plus special events that need a booking.</p>
+      <p class="text-[#55594f] mt-2 max-w-2xl">What is happening at GOGO – sky events like meteor showers that you can enjoy on any <a href="/rental/" class="underline font-semibold">regular camping stay</a>, plus special events that need a booking.</p>
       <p class="text-sm text-[#55594f] mt-2 max-w-2xl">Activities like campfire, kayaking and trekking are confirmed on call, depending on the season.</p>
     </div>
 
@@ -49,13 +49,14 @@
       <h3 class="font-serif text-2xl font-bold mt-1" id="comingSoonTitle">Event booking is coming soon</h3>
       <p class="text-sm text-[#55594f] mt-2">Online booking for this event opens soon. Meanwhile you can book a regular camping stay.</p>
       <div class="mt-5 flex flex-col gap-2">
-        <a href="../rental/" class="bg-[#1B3D2A] hover:bg-[#214a33] text-white font-bold py-3 rounded-xl">Book regular camping</a>
+        <a href="/rental/" class="bg-[#1B3D2A] hover:bg-[#214a33] text-white font-bold py-3 rounded-xl">Book regular camping</a>
         <button type="button" id="comingSoonClose" class="py-3 rounded-xl border border-gray-300 font-bold text-gray-700 hover:bg-gray-50">OK</button>
       </div>
     </div>
   </div>
 
-  <script src="events-data.js?v=4"></script>
+  <!-- slot:events-data --><!-- /slot:events-data -->
+  <script src="/events/events-data.js?v=6"></script>
   <script>
   (function () {
     var E = window.GogoEvents;
@@ -82,7 +83,7 @@
         var type = E.booking(ev);
         var left = type === "book" ? E.seatsLeft(ev) : 1;
         return '<div class="ev-card group bg-white rounded-3xl overflow-hidden border-2 ' + (on ? "border-[#1B3D2A] ring-4 ring-[#1B3D2A]/15" : "border-transparent") + ' shadow-sm hover:shadow-lg transition flex flex-col cursor-pointer" data-id="' + ev.id + '" role="button" aria-pressed="' + on + '">' +
-          '<div class="relative h-52 overflow-hidden"><img src="' + E.img(ev, "../") + '" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" alt="">' +
+          '<div class="relative h-52 overflow-hidden"><img src="' + E.img(ev, "/") + '" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" alt="">' +
             '<span class="absolute top-3 left-3 text-[11px] font-bold uppercase tracking-wider bg-white/90 text-[#1B3D2A] px-2.5 py-1 rounded-full">' + esc(ev.category) + ' event</span>' +
             (left ? "" : '<span class="absolute bottom-3 left-3 text-[11px] font-bold bg-red-600 text-white px-2.5 py-1 rounded-full">Full</span>') + '</div>' +
           '<div class="p-5 flex-1 flex flex-col">' +
@@ -90,11 +91,11 @@
             '<h2 class="font-serif text-2xl font-bold mt-1 leading-tight">' + esc(ev.name) + '</h2>' +
             '<p class="text-sm text-[#55594f] mt-1.5 flex-1">' + esc(ev.tagline || ev.description) + '</p>' +
             '<div class="mt-4 flex items-center justify-between gap-3">' +
-              '<a href="' + E.link(ev, "../") + '" class="ev-details text-sm font-bold text-[#1B3D2A] underline underline-offset-4">Details</a>' +
+              '<a href="' + E.link(ev, "/") + '" class="ev-details text-sm font-bold text-[#1B3D2A] underline underline-offset-4">Details</a>' +
               eventButton(ev, type, left) +
             '</div>' +
           '</div></div>';
-      }).join("") : '<div class="md:col-span-2 bg-white rounded-3xl p-10 text-center"><i data-lucide="calendar-x" class="w-10 h-10 mx-auto text-[#A8462D]"></i><h2 class="font-serif text-2xl font-bold mt-2">No events right now</h2><p class="text-[#55594f] mt-1">Meanwhile, <a href="../rental/" class="underline font-semibold">book a regular camping stay</a>.</p></div>';
+      }).join("") : '<div class="md:col-span-2 bg-white rounded-3xl p-10 text-center"><i data-lucide="calendar-x" class="w-10 h-10 mx-auto text-[#A8462D]"></i><h2 class="font-serif text-2xl font-bold mt-2">No events right now</h2><p class="text-[#55594f] mt-1">Meanwhile, <a href="/rental/" class="underline font-semibold">book a regular camping stay</a>.</p></div>';
 
       var sel = E.getPicked();
       document.getElementById("pickCount").textContent = sel.length ? sel.length + " event" + (sel.length > 1 ? "s" : "") + " selected" : "Nothing selected yet";
@@ -117,8 +118,8 @@
       var card = e.target.closest(".ev-card"); if (!card) return;
       var ev = E.all().find(function (x) { return x.id === card.dataset.id; }); if (!ev) return;
       var type = E.booking(ev);
-      if (type === "book") { if (!E.seatsLeft(ev)) return; E.setPicked([ev.id]); location.href = "../rental/?from=events"; }
-      else if (type === "free") location.href = E.link(ev, "../");
+      if (type === "book") { if (!E.seatsLeft(ev)) return; E.setPicked([ev.id]); location.href = "/rental/?from=events"; }
+      else if (type === "free") location.href = E.link(ev, "/");
       else comingSoon(ev.name);
     });
     document.getElementById("nextBtn").addEventListener("click", function () {

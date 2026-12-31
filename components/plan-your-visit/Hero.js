@@ -3,7 +3,7 @@ import { Check, MoonStar, Route } from "lucide-react";
 
 const GLANCE = ["Tent + two meals", "Activities + campfire", "Common restroom access"];
 
-export default function Hero() {
+export default function Hero({ price }) {
   return (
     <section className="relative flex min-h-[640px] flex-col overflow-hidden text-white lg:h-[725px]">
       {/* On desktop the photo is zoomed as in the Figma frame (1968px wide at 1440). It scales with the
@@ -50,7 +50,7 @@ export default function Hero() {
             <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-white/65">At a glance</p>
             <MoonStar className="h-[18px] w-[18px] text-plan-lemon" strokeWidth={1.75} aria-hidden="true" />
           </div>
-          <p className="mt-6 font-serif text-[36px] leading-none">₹2,900</p>
+          <p className="mt-6 font-serif text-[36px] leading-none">₹{price}</p>
           <p className="mt-2 text-[12px] font-medium text-white/90">(Inclusive of GST)</p>
           <p className="mt-2 text-[11px] text-white/65">per person · per night</p>
           <ul className="mt-5 space-y-3 text-[13px] text-white/90">

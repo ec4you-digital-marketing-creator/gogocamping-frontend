@@ -122,13 +122,13 @@ document.addEventListener("click", (e) => {
 if (window.GogoPricing) window.GogoPricing.onChange(() => renderPricingPanel());
 
 // ID verification: team leader ID at booking; every other camper gets a WhatsApp link
-// (24h before check-in) to upload their Aadhaar photo on rental/id-upload.html
+// (24h before check-in) to upload their Aadhaar photo on rental/id-upload/
 const ID_UPLOADS_KEY = "gogo_id_uploads";
 function getIdUploads() {
   try { return JSON.parse(localStorage.getItem(ID_UPLOADS_KEY) || "{}"); } catch (e) { return {}; }
 }
 function idUploadLink(b, camper) {
-  const u = new URL("/rental/id-upload.html", location.origin);
+  const u = new URL("/rental/id-upload/", location.origin);
   u.searchParams.set("b", b.id);
   u.searchParams.set("c", camper.no);
   if (camper.name) u.searchParams.set("n", camper.name);
@@ -625,7 +625,7 @@ function renderAddonInventory() {
 
   const inventory = window.GogoInventory;
   const stock = inventory.getStock();
-  // Product images live in the rental folder: "../" from cms/index.html, "" from cms.html
+  // Product images live in the rental folder: "../" from /rental/cms/
   const imageBase = location.pathname.includes("/cms/") ? "../" : "";
   let outOfStockCount = 0;
 

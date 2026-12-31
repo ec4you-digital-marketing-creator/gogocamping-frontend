@@ -12,6 +12,12 @@ npm run build    # production build
 npm run start    # serve the production build on http://localhost:3000
 ```
 
+## Deploy
+
+Every push to `main` builds the site and starts it on the VPS (`.github/workflows/deploy.yml`, `deploy/activate.sh`).
+It needs the repository secrets `VPS_HOST`, `VPS_USERNAME`, `VPS_PORT`, `VPS_SSH_KEY` and `PROJECT_PATH`.
+Optional repository variables: `APP_PORT` (3000 when not set) and `GOGO_API_URL` (address of the Django backend).
+
 ## How it is built
 
 | Folder | What is in it |

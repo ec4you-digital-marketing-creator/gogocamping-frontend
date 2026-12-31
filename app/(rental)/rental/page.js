@@ -1,5 +1,7 @@
 import LegacyPage from "@/components/LegacyPage";
 import SiteNav from "@/components/SiteNav";
+import { eventsScript } from "@/components/events";
+import { rentalSlots } from "@/components/rental";
 import "@/styles/pages/rental.css";
 
 export const metadata = {
@@ -7,11 +9,12 @@ export const metadata = {
   description: "Spacious, durable and easy to set up 4 Person Camping Tent - perfect for family trips, weekend getaways and outdoor adventures. Book now on GOGOCamping.",
 };
 
-export default function Page() {
+export default async function Page() {
+  const [slots, events] = await Promise.all([rentalSlots(), eventsScript()]);
   return (
     <>
       <SiteNav variant="solid" />
-      <LegacyPage file="rental.html" />
+      <LegacyPage file="rental.html" slots={{ ...slots, "events-data": events }} />
     </>
   );
 }

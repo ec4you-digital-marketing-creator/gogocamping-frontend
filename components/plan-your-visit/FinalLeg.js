@@ -64,9 +64,12 @@ export default function FinalLeg() {
             {CONTOURS.map((d) => (
               <path key={d} d={d} fill="none" stroke="rgba(255,255,255,0.07)" strokeWidth="1" />
             ))}
-            <path d={ROUTE} fill="none" stroke="#D9774A" strokeWidth="2.5" strokeLinecap="round" />
-            <circle cx="106" cy="265" r="7" fill="#E9C98B" stroke="#103520" strokeWidth="3" />
-            <circle cx="898" cy="58" r="7" fill="#E2593A" stroke="#F1B38F" strokeWidth="2" />
+            {/* Phones stack the cards, so there the road is the short line next to the car instead */}
+            <g className="max-lg:hidden">
+              <path d={ROUTE} fill="none" stroke="#D9774A" strokeWidth="2.5" strokeLinecap="round" />
+              <circle cx="106" cy="265" r="7" fill="#E9C98B" stroke="#103520" strokeWidth="3" />
+              <circle cx="898" cy="58" r="7" fill="#E2593A" stroke="#F1B38F" strokeWidth="2" />
+            </g>
           </svg>
 
           <div className="relative mx-6 mt-6 rounded-[14px] border border-white/15 bg-white/[0.06] p-[22px] backdrop-blur-[2px] lg:absolute lg:left-[94px] lg:top-[42px] lg:m-0 lg:w-[330px]">
@@ -79,11 +82,15 @@ export default function FinalLeg() {
             </p>
           </div>
 
-          <div className="relative mx-6 mt-4 flex items-start gap-3 text-white lg:absolute lg:left-[400px] lg:top-[212px] lg:m-0">
-            <Car className="mt-[3px] h-[15px] w-[15px] text-white/70" strokeWidth={1.75} aria-hidden="true" />
+          {/* The car sits on the road, its text below the line (between the two cards) */}
+          <div className="relative mx-6 mt-4 flex items-center gap-3 text-white lg:absolute lg:left-[549px] lg:top-[194px] lg:m-0 lg:-translate-x-1/2 lg:flex-col lg:gap-[10px] lg:whitespace-nowrap lg:text-center">
+            <span className="absolute -inset-y-4 left-[19px] w-[2.5px] bg-[#D9774A] lg:hidden" aria-hidden="true" />
+            <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-plan-sand text-plan-forest ring-4 ring-plan-map">
+              <Car className="h-5 w-5" strokeWidth={2} aria-hidden="true" />
+            </span>
             <div>
-              <p className="text-[11px] font-bold">~5 min uphill drive</p>
-              <p className="text-[10px] text-white/60">rocky road · vehicle guidance below</p>
+              <p className="text-[15px] font-bold leading-[1.3]">~5 min uphill drive</p>
+              <p className="mt-[3px] text-[12px] leading-[1.4] text-white/75">Rocky road · vehicle guidance below</p>
             </div>
           </div>
 

@@ -1,5 +1,5 @@
 <!-- Converted from events/event.html: the original <head> scripts and links come first, then the <body>. -->
-<script src="../tablet-zoom.js?v=3"></script>
+<script src="/tablet-zoom.js?v=3"></script>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..800&family=Fraunces:opsz,wght@9..144,500..800&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@latest"></script>
 
@@ -10,7 +10,7 @@
   <main id="notFound" class="hidden flex-1 max-w-xl mx-auto px-4 py-16 text-center">
     <i data-lucide="calendar-x" class="w-12 h-12 mx-auto text-[#A8462D]"></i>
     <h1 class="font-serif text-3xl font-bold mt-3">Event not found</h1>
-    <p class="text-[#55594f] mt-2">This event may have ended or been removed. <a href="./" class="underline font-semibold">See upcoming events</a>.</p>
+    <p class="text-[#55594f] mt-2">This event may have ended or been removed. <a href="/events/" class="underline font-semibold">See upcoming events</a>.</p>
   </main>
 
   <main id="eventPage" class="hidden flex-1">
@@ -62,7 +62,7 @@
           <button type="button" id="pickBtn" class="w-full py-3 rounded-xl border-2 font-bold flex items-center justify-center gap-2"></button>
           <button type="button" id="nextBtn" class="w-full bg-[#1B3D2A] hover:bg-[#214a33] text-white font-bold py-3.5 rounded-xl flex items-center justify-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed">Next <i data-lucide="arrow-right" class="w-4 h-4"></i></button>
           <p id="pickedNote" class="text-xs text-[#55594f] text-center"></p>
-          <a href="./" class="block text-center text-sm font-bold underline text-[#1B3D2A]">See all events</a>
+          <a href="/events/" class="block text-center text-sm font-bold underline text-[#1B3D2A]">See all events</a>
         </div>
       </aside>
     </div>
@@ -79,13 +79,14 @@
       <h3 class="font-serif text-2xl font-bold mt-1" id="comingSoonTitle">Event booking is coming soon</h3>
       <p class="text-sm text-[#55594f] mt-2">Online booking for this event opens soon. Meanwhile you can book a regular camping stay.</p>
       <div class="mt-5 flex flex-col gap-2">
-        <a href="../rental/" class="bg-[#1B3D2A] hover:bg-[#214a33] text-white font-bold py-3 rounded-xl">Book regular camping</a>
+        <a href="/rental/" class="bg-[#1B3D2A] hover:bg-[#214a33] text-white font-bold py-3 rounded-xl">Book regular camping</a>
         <button type="button" id="comingSoonClose" class="py-3 rounded-xl border border-gray-300 font-bold text-gray-700 hover:bg-gray-50">OK</button>
       </div>
     </div>
   </div>
 
-  <script src="events-data.js?v=4"></script>
+  <!-- slot:events-data --><!-- /slot:events-data -->
+  <script src="/events/events-data.js?v=6"></script>
   <script>
   (function () {
     var E = window.GogoEvents;
@@ -94,13 +95,14 @@
     var digits = function (v) { return String(v || "").replace(/\D/g, "").slice(0, 10); };
     var WA_NUMBER = "911234567890"; // same placeholder as the rental page – replace with the real WhatsApp number
 
-    var slug = new URLSearchParams(location.search).get("e");
+    // The event name is in the address: /events/<slug>/
+    var slug = decodeURIComponent(location.pathname.split("/")[2] || "");
     var ev = slug ? E.bySlug(slug) : null;
     if (!ev || ev.status !== "Published") { $("notFound").classList.remove("hidden"); window.lucide && lucide.createIcons(); return; }
     $("eventPage").classList.remove("hidden");
 
     document.title = ev.name + " - GOGOCamping Events";
-    $("evBanner").src = E.img(ev, "../");
+    $("evBanner").src = E.img(ev, "/");
     $("evCategory").textContent = ev.category + " event";
     $("evName").textContent = ev.name;
     $("evTagline").textContent = ev.tagline || "";
@@ -145,8 +147,8 @@
     document.getElementById("comingSoonClose").addEventListener("click", function () { document.getElementById("comingSoon").classList.add("hidden"); });
     document.getElementById("comingSoon").addEventListener("click", function (e) { if (e.target.id === "comingSoon") e.target.classList.add("hidden"); });
     $("pickBtn").onclick = function () {
-      if (TYPE === "book") { if (!E.seatsLeft(ev)) return; E.setPicked([ev.id]); location.href = "../rental/?from=events"; }
-      else if (TYPE === "free") location.href = "../rental/";
+      if (TYPE === "book") { if (!E.seatsLeft(ev)) return; E.setPicked([ev.id]); location.href = "/rental/?from=events"; }
+      else if (TYPE === "free") location.href = "/rental/";
       else comingSoon(ev.name);
     };
     $("nextBtn").onclick = function () { comingSoon(ev.name); };

@@ -44,22 +44,22 @@ export default function MoonGarden() {
         </div>
 
         <div className="flex gap-4">
-          <div className="relative h-[482px] w-[274px] shrink-0 overflow-hidden rounded-[14px] max-sm:w-1/2">
+          <div className="relative h-[482px] min-w-0 flex-1 overflow-hidden rounded-[14px]">
             <Image
-              src="/assests/plan-your-visit/moon-garden-calf.jpg"
-              alt="A three-day-old calf at GOGOCamping – what should we name her?"
+              src="/assests/plan-your-visit/calf-portrait.jpg"
+              alt="A brown and white calf at GOGOCamping"
               fill
-              sizes="274px"
-              className="object-cover"
+              sizes="(min-width: 640px) 520px, 362px"
+              className="object-cover object-[36%_center]"
             />
           </div>
-          <div className="relative h-[482px] w-[205px] shrink-0 overflow-hidden rounded-[14px] max-sm:w-1/2">
+          <div className="relative h-[482px] min-w-0 flex-1 overflow-hidden rounded-[14px]">
             <Image
-              src="/assests/plan-your-visit/moon-garden-dog.jpg"
+              src="/assests/plan-your-visit/dog-on-lawn.jpg"
               alt="Karupaiya, the camp dog, asleep on the lawn at GOGOCamping"
               fill
-              sizes="205px"
-              className="object-cover object-[70%_center]"
+              sizes="860px"
+              className="object-cover object-[17%_center]"
             />
           </div>
         </div>

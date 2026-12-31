@@ -21,12 +21,12 @@
     { id: "leads", label: "Leads", hint: "Leads, status and notes" }
   ];
   var PAGES = [
-    { id: "bookings", label: "Bookings", href: "./", perm: "bookings" },
-    { id: "leads", label: "Leads", href: "leads.html", perm: "leads" },
-    { id: "calendar", label: "Calendar", href: "calendar.html", perm: "calendar" },
-    { id: "events", label: "Events", href: "events.html", perm: "events" },
-    { id: "activity", label: "Activity", href: "activity.html", main: true },
-    { id: "team", label: "Team & Access", href: "team.html", main: true }
+    { id: "bookings", label: "Bookings", href: "/rental/cms/", perm: "bookings" },
+    { id: "leads", label: "Leads", href: "/rental/cms/leads/", perm: "leads" },
+    { id: "calendar", label: "Calendar", href: "/rental/cms/calendar/", perm: "calendar" },
+    { id: "events", label: "Events", href: "/rental/cms/events/", perm: "events" },
+    { id: "activity", label: "Activity", href: "/rental/cms/activity/", main: true },
+    { id: "team", label: "Team & Access", href: "/rental/cms/team/", main: true }
   ];
   var DEFAULTS = {
     newLeadsTo: "leads",

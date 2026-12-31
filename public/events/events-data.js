@@ -1,6 +1,6 @@
 /* GOGOCamping Events – one template for every event (Astro nights, biker meets, ...).
-   The admin adds/edits events in the CMS (rental/cms/events.html); the homepage banner,
-   the events list (events/) and each landing page (events/event.html?e=<slug>) read them here.
+   The admin adds/edits events in the CMS (/rental/cms/events/); the homepage banner,
+   the events list (events/) and each landing page (/events/<slug>/) read them here.
    Stored in localStorage "gogo_events"; event bookings go into "gogo_bookings_db" with type "event". */
 (function () {
   var KEY = "gogo_events";
@@ -40,7 +40,9 @@
 
   function read(key, fallback) { try { var v = JSON.parse(localStorage.getItem(key) || "null"); return v == null ? fallback : v; } catch (e) { return fallback; } }
 
+  // GOGO_EVENTS: the events from the backend, on the visitor pages. Without it: the ones saved in this browser.
   function all() {
+    if (window.GOGO_EVENTS) return window.GOGO_EVENTS;
     var list = read(KEY, null);
     if (!Array.isArray(list)) { list = SAMPLE.slice(); try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) {} }
     return list;
@@ -109,7 +111,7 @@
     setPicked(ids);
     return i < 0;
   }
-  function seatsLeft(ev) { return Math.max(0, (parseInt(ev.seats, 10) || 0) - seatsBooked(ev.id)); }
+  function seatsLeft(ev) { return Math.max(0, (parseInt(ev.seats, 10) || 0) - (ev.booked != null ? ev.booked : seatsBooked(ev.id))); }
 
   function dateRange(ev) {
     var f = function (iso, opt) { var p = iso.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString("en-IN", opt); };
@@ -117,8 +119,8 @@
     var sameMonth = ev.startDate.slice(0, 7) === ev.endDate.slice(0, 7);
     return (sameMonth ? f(ev.startDate, { day: "numeric" }) : f(ev.startDate, { day: "numeric", month: "short" })) + " – " + f(ev.endDate, { day: "numeric", month: "short", year: "numeric" });
   }
-  function img(ev, base) { return (base || "") + (ev.image || IMAGES[0]); }
-  function link(ev, base) { return (base || "") + "events/event.html?e=" + encodeURIComponent(ev.slug); }
+  function img(ev, base) { return /^https?:/.test(ev.image) ? ev.image : (base || "") + (ev.image || IMAGES[0]); }
+  function link(ev, base) { return (base || "") + "events/" + encodeURIComponent(ev.slug) + "/"; }
 
   // ===== Activities (no fixed date): campfire, dance, party ... – pick as many as you like =====
   var ACT_KEY = "gogo_activities";

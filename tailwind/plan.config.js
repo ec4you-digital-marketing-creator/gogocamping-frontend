@@ -3,7 +3,7 @@
 module.exports = {
   content: {
     relative: true,
-    files: ["../app/(plan)/**/*.js", "../components/plan-your-visit/**/*.js"],
+    files: ["../app/(plan)/**/*.js", "../components/plan-your-visit/**/*.js", "../components/policies/**/*.js"],
   },
   theme: {
     extend: {

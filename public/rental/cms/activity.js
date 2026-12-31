@@ -136,7 +136,7 @@
   // Number of new changes: on the main admin's Activity link, and on the ☰ button on phones
   function badge() {
     var n = unread();
-    document.querySelectorAll('#adminNav a[href="activity.html"], #adminMenu a[href="activity.html"], #adminMenuBtn').forEach(function (el) {
+    document.querySelectorAll('#adminNav a[href="/rental/cms/activity/"], #adminMenu a[href="/rental/cms/activity/"], #adminMenuBtn').forEach(function (el) {
       var b = el.querySelector("[data-badge]");
       if (!b) { b = document.createElement("span"); b.dataset.badge = ""; b.className = "ad-nav__badge"; el.appendChild(b); }
       b.textContent = n > 99 ? "99+" : n; b.hidden = !n;

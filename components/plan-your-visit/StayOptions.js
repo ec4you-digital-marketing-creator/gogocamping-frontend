@@ -27,11 +27,11 @@ export default function StayOptions() {
           {/* GOGO KT – where you camp */}
           <article className="relative min-h-[403px] overflow-hidden rounded-[22px]">
             <Image
-              src="/assests/plan-your-visit/gogo-kt.png"
-              alt="Two tents and a campfire on the rocky hilltop at dusk"
+              src="/assests/plan-your-visit/gogo-kt-camp.jpg"
+              alt="Rows of grey and orange tents among the trees at GOGO KT at dusk"
               fill
               sizes="(min-width: 1024px) 625px, 100vw"
-              className="object-cover"
+              className="object-cover object-[43%_48%]"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-black/10" aria-hidden="true" />
             <div className="relative flex h-full min-h-[403px] flex-col justify-between p-7">
@@ -53,11 +53,11 @@ export default function StayOptions() {
           <article className="flex flex-col overflow-hidden rounded-[22px] bg-plan-sage-card">
             <div className="relative h-[229px]">
               <Image
-                src="/assests/plan-your-visit/gogo-enclave.png"
-                alt="A green container stay with a small porch among the trees at GOGO Enclave"
+                src="/assests/plan-your-visit/gogo-enclave-containers.jpg"
+                alt="Dark container stays with glass doors beside the lawn and trees at GOGO Enclave"
                 fill
                 sizes="(min-width: 1024px) 387px, 100vw"
-                className="object-cover"
+                className="object-cover object-right"
               />
             </div>
             <div className="flex-1 p-6 text-[#EEF1E6]">

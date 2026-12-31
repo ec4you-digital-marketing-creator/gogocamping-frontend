@@ -24,6 +24,9 @@
   }
 
   function get() {
+    // Pages connected to the backend: its prices count, not the ones saved in this browser
+    var backend = window.GOGO_RENTAL && window.GOGO_RENTAL.pricing;
+    if (backend && backend.tiers.length) return clone(backend);
     try {
       var saved = JSON.parse(localStorage.getItem(KEY) || "null");
       if (valid(saved)) {

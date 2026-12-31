@@ -10,6 +10,16 @@ const QUICK_LINKS = [
   { label: "Reserve your camp", href: "/book/" },
 ];
 
+// The other policies are on /policies/
+const POLICY_LINKS = [
+  { label: "Privacy", href: "/policies/privacy/" },
+  { label: "Terms", href: "/policies/terms/" },
+  { label: "Cancellation", href: "/policies/cancellation/" },
+  { label: "Refunds", href: "/policies/refund/" },
+  { label: "Campsite rules", href: "/policies/campsite-rules/" },
+  { label: "All policies", href: "/policies/" },
+];
+
 const CAMP_RULES = [
   "Leave no trace & zero plastic waste",
   "Respect quiet hours after 11 PM",
@@ -83,6 +93,15 @@ export default function SiteFooter() {
             </div>
           </div>
         </div>
+
+        {/* Policies */}
+        <nav aria-label="Policies" className="mb-6 flex flex-wrap gap-x-6 gap-y-3 text-xs text-[#222521]/80">
+          {POLICY_LINKS.map((link) => (
+            <a key={link.href} href={link.href} className="font-medium transition-colors hover:text-[#173D2B]">
+              {link.label}
+            </a>
+          ))}
+        </nav>
 
         {/* Copyright Bottom Bar */}
         <div className="flex flex-col items-center justify-between gap-4 border-t border-[#173D2B]/10 pt-8 text-xs text-[#6a7165] sm:flex-row">

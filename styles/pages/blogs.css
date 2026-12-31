@@ -23,6 +23,34 @@
     .fn-note:hover .fn-card-img img, .fn-place:hover .fn-card-img img { transform: scale(1.04); }
     .fn-check { width: 20px; height: 20px; border: 1.5px solid #5d6359; border-radius: 3px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; background: #fff8; }
     .fn-check.is-on { background: #7a7f73; border-color: #6a6f63; color: #fff; }
+    /* The notes beside the "Good to know" card: one note is wide, two stand next to each other (an odd one goes wide on top) */
+    .fn-notes { display: grid; gap: 40px 32px; align-content: start; }
+    .fn-notes:not(:has(> .fn-note:not(.is-hidden))) { display: none; }
+    @media (min-width: 768px) {
+      .fn-notes { grid-template-columns: 1fr 1fr; }
+      .fn-notes > .fn-note:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
+      .fn-notes > .fn-note:not(.is-hidden) { display: flex; flex-direction: column; }
+      .fn-notes > .fn-note > :last-child { margin-top: auto; padding-top: 20px; }
+      .fn-notes > .fn-note:not(:first-child:nth-last-child(odd)) .fn-card-img img { height: 300px; object-position: 35% 50%; }
+    }
+    /* Tablet: two or more notes need the full width, the card goes under them */
+    @media (min-width: 768px) and (max-width: 1023px) {
+      .fn-notes:has(> :nth-child(2)), .fn-notes:has(> :nth-child(2)) + .fn-note { grid-column: 1 / -1; }
+    }
+    /* Campers' notes: the same three columns and lines as the pocket notebook above them */
+    .fn-camper { min-width: 0; padding: 24px 0 32px; }
+    .fn-camper + .fn-camper { border-top: 1px solid #3d4f3a; }
+    @media (min-width: 768px) {
+      /* The parts of the notes in a row share their heights: label, one-line note, story, name */
+      .fn-camper { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; padding: 16px 28px 32px; }
+      .fn-camper:nth-child(3n + 1) { padding-left: 0; padding-right: 36px; }
+      .fn-camper:nth-child(3n) { padding-right: 0; }
+      .fn-camper:not(:nth-child(3n + 1)) { border-left: 1px solid #3d4f3a; }
+      /* The line between two rows is as wide as three notes, also when the last row has fewer */
+      .fn-camper + .fn-camper { border-top: 0; }
+      .fn-camper { position: relative; }
+      .fn-camper:nth-child(3n + 1):not(:first-child)::before { content: ""; position: absolute; top: 0; left: 0; width: 300%; border-top: 1px solid #3d4f3a; }
+    }
 
 /* Tailwind comes after the page styles, as it did with the Tailwind CDN */
 @tailwind base;
